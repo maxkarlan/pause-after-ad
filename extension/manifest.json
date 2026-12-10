@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Pause After Ad",
+  "version": "1.2",
+  "description": "Auto-pause videos (after any ads) in links you open in background tabs: middle-click, Cmd/Ctrl-click, or \"Open link in new tab\".",
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Pause After Ad: auto mode ON (click to turn off)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
